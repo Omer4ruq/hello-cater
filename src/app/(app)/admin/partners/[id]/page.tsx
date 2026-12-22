@@ -197,9 +197,9 @@ export default async function AdminPartnerPage({ params }: { params: Promise<{ i
                             </div>
                           </div>
                           <Button asChild variant="secondary" size="sm">
-                            <Link href={`/api/files/partner-documents?path=${encodeURIComponent(doc.storage_path)}`}>
+                            <a href={`/api/files/partner-documents?path=${encodeURIComponent(doc.storage_path)}`}>
                               Open
-                            </Link>
+                            </a>
                           </Button>
                         </li>
                       ))}

@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { FileText, ShieldCheck } from 'lucide-react';
 import { PageHeader } from '@/components/app/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -109,9 +108,9 @@ export default async function PartnerDocumentsPage() {
                       </div>
                     </div>
                     <Button asChild size="sm" variant="secondary">
-                      <Link href={`/api/files/partner-documents?path=${encodeURIComponent(doc.storage_path)}`}>
+                      <a href={`/api/files/partner-documents?path=${encodeURIComponent(doc.storage_path)}`}>
                         Open
-                      </Link>
+                      </a>
                     </Button>
                   </li>
                 ))}

@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { cache } from 'react';
-import { createServerSupabase } from '@/lib/supabase/server';
+import { createPublicSupabase } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
 import { logger } from '@/lib/logger';
 
@@ -62,7 +62,7 @@ export async function searchPartners(filters: PartnerFilters): Promise<{
   if (!isSupabaseConfigured) return empty;
 
   try {
-    const supabase = await createServerSupabase();
+    const supabase = createPublicSupabase();
 
     // Resolve slug filters to ids in one round trip.
     const [categoryId, cityId, areaId, cuisineId, eventTypeId] = await Promise.all([
@@ -154,7 +154,7 @@ export async function searchPartners(filters: PartnerFilters): Promise<{
 }
 
 async function resolveId(
-  supabase: Awaited<ReturnType<typeof createServerSupabase>>,
+  supabase: ReturnType<typeof createPublicSupabase>,
   table: 'service_categories' | 'cities' | 'areas' | 'cuisines' | 'event_types',
   slug: string,
 ): Promise<string | null> {
@@ -167,7 +167,7 @@ export const getPublicPartner = cache(async (slug: string) => {
   if (!isSupabaseConfigured) return null;
 
   try {
-    const supabase = await createServerSupabase();
+    const supabase = createPublicSupabase();
 
     const { data: partner } = await supabase
       .from('public_partners')
@@ -238,7 +238,7 @@ export const getPublicPartner = cache(async (slug: string) => {
 export async function listPublishedPartnerSlugs(limit = 1000): Promise<string[]> {
   if (!isSupabaseConfigured) return [];
   try {
-    const supabase = await createServerSupabase();
+    const supabase = createPublicSupabase();
     const { data } = await supabase.from('public_partners').select('slug').limit(limit);
     return (data ?? []).map((r) => r.slug).filter((s): s is string => Boolean(s));
   } catch {

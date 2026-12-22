@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { cache } from 'react';
-import { createServerSupabase } from '@/lib/supabase/server';
+import { createPublicSupabase } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
 import { logger } from '@/lib/logger';
 import type { Tables } from '@/types/database';
@@ -36,7 +36,7 @@ export type CategorySummary = Pick<
 
 export const getCategories = cache(async (kind?: Tables<'service_categories'>['kind']) =>
   safeRead<CategorySummary[]>('categories', async () => {
-    const supabase = await createServerSupabase();
+    const supabase = createPublicSupabase();
     let query = supabase
       .from('service_categories')
       .select('id, slug, name, name_bn, kind, short_description, description, image_url, icon, is_featured, parent_id, sort_order, seo_title, seo_description')
@@ -58,7 +58,7 @@ export type EventTypeSummary = Pick<
 
 export const getEventTypes = cache(async (segment?: string) =>
   safeRead<EventTypeSummary[]>('event_types', async () => {
-    const supabase = await createServerSupabase();
+    const supabase = createPublicSupabase();
     let query = supabase
       .from('event_types')
       .select('id, slug, name, name_bn, segment, short_description, description, image_url, is_featured, typical_guests_min, typical_guests_max, sort_order, seo_title, seo_description')
@@ -89,7 +89,7 @@ export const getCatalogEventTypes = cache(async () => {
 
 export const getCities = cache(async () =>
   safeRead('cities', async () => {
-    const supabase = await createServerSupabase();
+    const supabase = createPublicSupabase();
     const { data, error } = await supabase
       .from('cities')
       .select('id, slug, name, name_bn, is_launched')
@@ -102,7 +102,7 @@ export const getCities = cache(async () =>
 
 export const getAreas = cache(async (citySlug = 'dhaka') =>
   safeRead('areas', async () => {
-    const supabase = await createServerSupabase();
+    const supabase = createPublicSupabase();
     const { data, error } = await supabase
       .from('areas')
       .select('id, slug, name, name_bn, city_id, cities!inner(slug)')
@@ -116,7 +116,7 @@ export const getAreas = cache(async (citySlug = 'dhaka') =>
 
 export const getCuisines = cache(async () =>
   safeRead('cuisines', async () => {
-    const supabase = await createServerSupabase();
+    const supabase = createPublicSupabase();
     const { data, error } = await supabase
       .from('cuisines').select('id, slug, name, name_bn').eq('is_active', true).order('sort_order');
     if (error) throw error;
@@ -148,7 +148,7 @@ export type HomeSections = {
 
 export const getHomeSections = cache(async () =>
   safeRead<HomeSections>('home_sections', async () => {
-    const supabase = await createServerSupabase();
+    const supabase = createPublicSupabase();
     const { data, error } = await supabase
       .from('cms_sections')
       .select('key, heading, subheading, body, cta_label, cta_href, image_url, items')
@@ -191,7 +191,7 @@ export const getHomeSections = cache(async () =>
 
 export const getFaqs = cache(async (audience: 'customer' | 'partner' = 'customer') =>
   safeRead('faqs', async () => {
-    const supabase = await createServerSupabase();
+    const supabase = createPublicSupabase();
     const { data, error } = await supabase
       .from('faqs')
       .select('id, question, answer, topic, audience')
@@ -205,7 +205,7 @@ export const getFaqs = cache(async (audience: 'customer' | 'partner' = 'customer
 
 export const getTestimonials = cache(async () =>
   safeRead('testimonials', async () => {
-    const supabase = await createServerSupabase();
+    const supabase = createPublicSupabase();
     const { data, error } = await supabase
       .from('testimonials')
       .select('id, author_name, author_title, company, quote, rating, event_type, avatar_url')
@@ -236,7 +236,7 @@ export type PublicPartner = {
 
 export const getFeaturedPartners = cache(async (limit = 6) =>
   safeRead<PublicPartner[]>('featured_partners', async () => {
-    const supabase = await createServerSupabase();
+    const supabase = createPublicSupabase();
     const { data, error } = await supabase
       .from('public_partners')
       .select('id, slug, display_name, tagline, logo_url, cover_image_url, rating_avg, rating_count, completed_bookings, min_guests, max_guests, min_order_minor, is_featured, city, area')
@@ -250,7 +250,7 @@ export const getFeaturedPartners = cache(async (limit = 6) =>
 
 export const getCmsPage = cache(async (slug: string) =>
   safeRead('cms_page', async () => {
-    const supabase = await createServerSupabase();
+    const supabase = createPublicSupabase();
     const { data, error } = await supabase
       .from('cms_pages')
       .select('slug, title, subtitle, body, hero_image_url, seo_title, seo_description, needs_legal_review, updated_at')
@@ -265,7 +265,7 @@ export const getCmsPage = cache(async (slug: string) =>
 /** Public platform settings (brand.*, features.*, payments.enabled). */
 export const getPublicSettings = cache(async () =>
   safeRead('public_settings', async () => {
-    const supabase = await createServerSupabase();
+    const supabase = createPublicSupabase();
     const { data, error } = await supabase
       .from('system_settings').select('key, value').eq('is_public', true);
     if (error) throw error;

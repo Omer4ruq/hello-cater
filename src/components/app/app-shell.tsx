@@ -3,7 +3,9 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Bell, ChevronDown, LogOut, Menu, Settings, User } from 'lucide-react';
+import {
+  BadgeCheck, Bell, BookOpen, Building2, CalendarDays, CalendarRange, ChevronDown, ClipboardList, CreditCard, FileSearch, FileText, Gauge, Heart, Inbox, LayoutDashboard, LifeBuoy, LogOut, MapPin, Menu, MessageSquare, Receipt, Settings, ShieldCheck, Sparkles, Star, User, UserCog, Users, Utensils, Wallet,
+} from 'lucide-react';
 import { Logo } from '@/components/shared/logo';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -13,11 +15,17 @@ import {
 } from '@/components/ui/dropdown';
 import { cn, initials } from '@/lib/utils';
 
+const NAV_ICONS = {
+  BadgeCheck, Bell, BookOpen, Building2, CalendarDays, CalendarRange, ClipboardList, CreditCard, FileSearch, FileText, Gauge, Heart, Inbox, LayoutDashboard, LifeBuoy, MapPin, MessageSquare, Receipt, Settings, ShieldCheck, Sparkles, Star, UserCog, Users, Utensils, Wallet,
+} satisfies Record<string, React.ElementType>;
+
+export type NavIcon = keyof typeof NAV_ICONS;
+
 export type NavLink = {
   label: string;
   href: string;
-  /** A rendered icon element (e.g. `<FileText />`): components can't cross from server layouts. */
-  icon: React.ReactElement<{ className?: string; 'aria-hidden'?: boolean }>;
+  /** Icon name from NAV_ICONS: server layouts can only pass plain data to this client shell. */
+  icon: NavIcon;
   /** Shown as a pill on the right of the item. */
   badge?: number | null;
   /** Only match on exact path (used for section index pages). */
@@ -173,6 +181,7 @@ function SidebarNav({
               const active = link.exact
                 ? pathname === link.href
                 : pathname === link.href || pathname.startsWith(`${link.href}/`);
+              const Icon = NAV_ICONS[link.icon];
               return (
                 <li key={link.href}>
                   <Link
@@ -188,10 +197,10 @@ function SidebarNav({
                         : 'font-medium text-ink-700 hover:text-ink-900',
                     )}
                   >
-                    {React.cloneElement(link.icon, {
-                      'aria-hidden': true,
-                      className: cn('size-[18px] shrink-0', active ? 'text-brand-700' : 'text-ink-500'),
-                    })}
+                    <Icon
+                      aria-hidden
+                      className={cn('size-[18px] shrink-0', active ? 'text-brand-700' : 'text-ink-500')}
+                    />
                     <span className="flex-1 truncate">{link.label}</span>
                     {link.badge ? (
                       <Badge tone={active ? 'brand' : 'neutral'} className="px-1.5 py-0 text-[0.65rem]">

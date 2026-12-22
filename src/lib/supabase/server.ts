@@ -43,6 +43,27 @@ export async function createServerSupabase() {
 }
 
 /**
+ * Anonymous client for public marketplace and CMS reads. It never touches
+ * cookies, so pages that use it can be prerendered and revalidated
+ * statically; RLS applies exactly as for a signed-out visitor.
+ */
+export function createPublicSupabase() {
+  if (!isSupabaseConfigured) {
+    throw new Error(
+      'Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local.',
+    );
+  }
+  return createServerClient<Database>(
+    publicEnv.NEXT_PUBLIC_SUPABASE_URL!,
+    publicEnv.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: { getAll: () => [], setAll: () => {} },
+      auth: { autoRefreshToken: false, persistSession: false },
+    },
+  );
+}
+
+/**
  * Service-role client. Bypasses RLS entirely.
  *
  * ONLY use this after an explicit authorisation check in

@@ -246,9 +246,9 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
                         </div>
                       </div>
                       <Button asChild variant="secondary" size="sm">
-                        <Link href={`/api/files/event-documents?path=${encodeURIComponent(doc.storage_path)}`}>
+                        <a href={`/api/files/event-documents?path=${encodeURIComponent(doc.storage_path)}`}>
                           Download
-                        </Link>
+                        </a>
                       </Button>
                     </li>
                   ))}

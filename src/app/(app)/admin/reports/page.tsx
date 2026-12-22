@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { Download, TrendingUp } from 'lucide-react';
 import { PageHeader } from '@/components/app/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -71,7 +70,7 @@ export default async function AdminReportsPage() {
         description="Revenue, conversion and partner performance. Export any table as CSV."
         actions={
           <Button asChild variant="secondary">
-            <Link href="/api/admin/export?report=bookings"><Download aria-hidden /> Export bookings</Link>
+            <a href="/api/admin/export?report=bookings"><Download aria-hidden /> Export bookings</a>
           </Button>
         }
       />
@@ -97,7 +96,7 @@ export default async function AdminReportsPage() {
           <CardHeader className="flex-row items-center justify-between">
             <CardTitle as="h2">Revenue by service</CardTitle>
             <Button asChild variant="ghost" size="sm">
-              <Link href="/api/admin/export?report=categories"><Download aria-hidden /> CSV</Link>
+              <a href="/api/admin/export?report=categories"><Download aria-hidden /> CSV</a>
             </Button>
           </CardHeader>
           <CardContent className="p-0">
@@ -129,7 +128,7 @@ export default async function AdminReportsPage() {
           <CardHeader className="flex-row items-center justify-between">
             <CardTitle as="h2">Top partners by delivered value</CardTitle>
             <Button asChild variant="ghost" size="sm">
-              <Link href="/api/admin/export?report=partners"><Download aria-hidden /> CSV</Link>
+              <a href="/api/admin/export?report=partners"><Download aria-hidden /> CSV</a>
             </Button>
           </CardHeader>
           <CardContent className="p-0">
